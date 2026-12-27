@@ -1,7 +1,7 @@
 # PyTemplate
 
 [![🇬🇧 English](https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7%20English-2ea44f?style=for-the-badge)](#)
-[![🇷🇺 Русский](https://img.shields.io/badge/%F0%9F%87%B7%F0%9F%87%BA%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1f6feb?style=for-the-badge)](README.ru.md)
+[![🇷🇺 Русский](https://img.shields.io/badge/%F0%9F%87%B7%F0%9F%87%BA%20Russian-1f6feb?style=for-the-badge)](README.ru.md)
 
 This template provides a ready-to-use structure for Python projects with pre-configured development tools, CI, and linting.
 

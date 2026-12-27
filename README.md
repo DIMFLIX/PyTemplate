@@ -1,110 +1,114 @@
 # PyTemplate
-Этот шаблон предоставляет готовую структуру для Python-проектов с предварительно настроенными инструментами разработки, CI и линтингом.
 
-## 📦 Основные возможности
-- Стандартизированная структура проекта
-- Интеграция инструментов линтинга и форматирования
-- Интеграция инструмента `pre-commit`
-- Интеграция инструмента `make`
-- Использование `uv` в качестве пакетного менеджера
-- Настройки тестирования с pytest
+[![🇬🇧 English](https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7%20English-2ea44f?style=for-the-badge)](#)
+[![🇷🇺 Русский](https://img.shields.io/badge/%F0%9F%87%B7%F0%9F%87%BA%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1f6feb?style=for-the-badge)](README.ru.md)
 
-## 🚀 Быстрый старт
+This template provides a ready-to-use structure for Python projects with pre-configured development tools, CI, and linting.
 
-### 1. Клонирование шаблона
+## 📦 Key Features
+- Standardized project structure
+- Linting and formatting tools integration
+- `pre-commit` integration
+- `make` integration
+- `uv` as the package manager
+- pytest testing setup
+
+## 🚀 Quick Start
+
+### 1. Clone the template
 ```bash
 git clone https://github.com/DIMFLIX-OFFICIAL/PyTemplate.git
 cd PyTemplate
 ```
 
-### 2. Инициализация проекта
-Замените значения в файлах:
-- `pyproject.toml` - имя проекта, версия, описание
-- Обновите `LICENSE` при необходимости
+### 2. Initialize the project
+Replace the values in the following files:
+- `pyproject.toml` — project name, version, description
+- Update `LICENSE` if necessary
 
-### 3. Инициализация pre-commit
+### 3. Initialize pre-commit
 ```bash
 uvx pre-commit install
 ```
 
-### 4. Инициализация крючка detect-secrets
+### 4. Initialize the detect-secrets hook
 ```bash
 uvx detect-secrets scan > .secrets.baseline
 ```
 
-## 🛠 Инструменты разработки
+## 🛠 Development Tools
 
-### Линтинг и форматирование
-- **ruff** - автоматическое форматирование
-- **Flake8** - проверка стиля кода
-- **isort** - сортировка импортов
-- **pre-commit** - набор утилит для исправления проекта
+### Linting and formatting
+- **ruff** — automatic formatting
+- **Flake8** — code style checking
+- **isort** — import sorting
+- **pre-commit** — a set of utilities for fixing the project
 
 
-## Немного о pre-commit
-| Репозиторий/Хук               | Назначение                                              | Конфигурация/Особенности                                         |
-| ----------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
-| **Bandit**                    |                                                         |                                                                  |
-| `bandit`                      | Поиск уязвимостей в Python-коде                         | Конфигурация из `pyproject.toml`                                 |
-| **pre-commit-hooks**          |                                                         |                                                                  |
-| `trailing-whitespace`         | Удаление пробелов в конце строк                         | Автоматическое исправление                                       |
-| `check-yaml`                  | Проверка синтаксиса YAML-файлов                         |                                                                  |
-| `check-merge-conflict`        | Поиск конфликтов слияния (`<<<<<<<`)                    |                                                                  |
-| `detect-private-key`          | Обнаружение приватных ключей в коде                     |                                                                  |
-| `debug-statements`            | Проверка на отладочные вызовы (e.g., `pdb.set_trace()`) |                                                                  |
-| **pyupgrade**                 |                                                         |                                                                  |
-| `pyupgrade`                   | Автоматическое обновление синтаксиса Python             | Целевая версия: 3.11+                                            |
-| **ruff-pre-commit**           |                                                         |                                                                  |
-| `ruff`                        | Линтинг + форматирование кода                           | Автофикс, исключение `migrations`                                |
-| **autoflake**                 |                                                         |                                                                  |
-| `autoflake`                   | Удаление неиспользуемых импортов и переменных           | Автоматическое исправление                                       |
-| **vulture**                   |                                                         |                                                                  |
-| `vulture`                     | Удаление "мёртвого кода"                                |                                                                  |
-| **check-jsonschema**          |                                                         |                                                                  |
-| `check-github-workflows`      | Валидация GitHub Actions workflow-файлов                |                                                                  |
-| `check-dependabot`            | Проверка конфигурации Dependabot                        |                                                                  |
-| **pygrep-hooks**              |                                                         |                                                                  |
-| `python-use-type-annotations` | Проверка обязательных аннотаций типов                   |                                                                  |
-| `python-check-blanket-noqa`   | Проверка неконкретных `# noqa` комментариев             |                                                                  |
-| **detect-secrets**            |                                                         |                                                                  |
-| `detect-secrets`              | Поиск секретов (API-ключи, пароли)                      | Базовый файл `.secrets.baseline`, исключение `package.lock.json` |
-| **pre-commit-images**         |                                                         |                                                                  |
-| `optimize-png`                | Оптимизация PNG-изображений                             | Автоматическое сжатие                                            |
-| `optimize-svg`                | Оптимизация SVG-файлов                                  | Удаление метаданных, минификация                                 |
+## A bit about pre-commit
+| Repository/Hook             | Purpose                                                      | Configuration/Notes                                                      |
+| --------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| **Bandit**                  |                                                              |                                                                          |
+| `bandit`                    | Searches for vulnerabilities in Python code                  | Configuration from `pyproject.toml`                                      |
+| **pre-commit-hooks**        |                                                              |                                                                          |
+| `trailing-whitespace`       | Removes trailing whitespace                                  | Automatic fix                                                            |
+| `check-yaml`                | Checks YAML file syntax                                      |                                                                          |
+| `check-merge-conflict`      | Detects merge conflicts (`<<<<<<<`)                          |                                                                          |
+| `detect-private-key`        | Detects private keys in code                                 |                                                                          |
+| `debug-statements`          | Checks for debug calls (e.g., `pdb.set_trace()`)             |                                                                          |
+| **pyupgrade**               |                                                              |                                                                          |
+| `pyupgrade`                 | Automatically upgrades Python syntax                         | Target version: 3.11+                                                    |
+| **ruff-pre-commit**         |                                                              |                                                                          |
+| `ruff`                      | Code linting + formatting                                    | Auto-fix, excludes `migrations`                                          |
+| **autoflake**               |                                                              |                                                                          |
+| `autoflake`                 | Removes unused imports and variables                         | Automatic fix                                                            |
+| **vulture**                 |                                                              |                                                                          |
+| `vulture`                   | Removes "dead code"                                          |                                                                          |
+| **check-jsonschema**        |                                                              |                                                                          |
+| `check-github-workflows`    | Validates GitHub Actions workflow files                      |                                                                          |
+| `check-dependabot`          | Validates the Dependabot configuration                       |                                                                          |
+| **pygrep-hooks**            |                                                              |                                                                          |
+| `python-use-type-annotations` | Checks for required type annotations                       |                                                                          |
+| `python-check-blanket-noqa` | Checks for non-specific `# noqa` comments                    |                                                                          |
+| **detect-secrets**          |                                                              |                                                                          |
+| `detect-secrets`            | Searches for secrets (API keys, passwords)                   | Baseline file `.secrets.baseline`, excludes `package.lock.json`          |
+| **pre-commit-images**       |                                                              |                                                                          |
+| `optimize-png`              | Optimizes PNG images                                         | Automatic compression                                                    |
+| `optimize-svg`              | Optimizes SVG files                                          | Removes metadata, minifies                                               |
 
-## 🔄 Работа с Makefile
-Основные команды:
+## 🔄 Working with the Makefile
+Main commands:
 ```bash
-make help          # Показать все команды
-make fmt           # Запуск pre-commit для всех файлов
-make clean         # Очистить временные файлы
+make help          # Show all commands
+make fmt           # Run pre-commit on all files
+make clean         # Clean temporary files
 ```
 
-## 📂 Структура проекта
+## 📂 Project Structure
 ```
 .
-├── .vscode/            # Настройки для vscode
-│   ├── extensions.json # Рекомендуемые расширения в vscode для проекта
-│   └── settings.json   # Базовые настройки vscode
-├── src/                # Исходный код проекта
+├── .vscode/            # VS Code settings
+│   ├── extensions.json # Recommended VS Code extensions for the project
+│   └── settings.json   # Basic VS Code settings
+├── src/                # Project source code
 │   ├── __init__.py
 │   └── app.py
-├── tests/              # Тесты
-├── ruff.toml           # Конфиг ruff
-├── .pre-commit-config.yaml # Настройки pre-commit
-├── pyproject.toml      # Конфигурация проекта
-├── Makefile            # Утилиты для разработки
-├── .gitignore          # Игнорирование файлов/папок в системе git
-├── README.md           # Документация проекта
-└── LICENSE             # Лицензия проекта
+├── tests/              # Tests
+├── ruff.toml           # Ruff config
+├── .pre-commit-config.yaml # pre-commit settings
+├── pyproject.toml      # Project configuration
+├── Makefile            # Development utilities
+├── .gitignore          # Files/folders ignored by git
+├── README.md           # Project documentation
+└── LICENSE             # Project license
 ```
 
-## 🤝 Вклад в проект
-1. Создайте feature branch
-2. Добавьте тесты для новых функций (если есть)
-3. Запустите `make fmt` перед коммитом
-4. Откройте Pull Request с описанием изменений
+## 🤝 Contributing
+1. Create a feature branch
+2. Add tests for new features (if any)
+3. Run `make fmt` before committing
+4. Open a Pull Request describing the changes
 
-## 📄 Лицензия
-Проект распространяется под лицензией GNU GPL v3. 
-Подробности см. в файле [LICENSE](LICENSE).
+## 📄 License
+This project is distributed under the GNU GPL v3 license.
+See the [LICENSE](LICENSE) file for details.
